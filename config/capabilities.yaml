@@ -1,0 +1,96 @@
+# Source Capability Matrix (Stage D4B).
+# Communicates implementation, fixture, and live verification status per source.
+# Distinct from config/sources.yaml (operational settings).
+#
+# live_status values:
+#   blocked  - externally blocked (authwall, CAPTCHA, geo-restriction)
+#   unknown  - not yet live-tested; fixture tests pass
+#   ready    - live access verified
+#   disabled - source not yet implemented
+
+capabilities:
+  linkedin:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: true
+    live_status: blocked   # LinkedIn guest authwall / CAPTCHA blocks unauthenticated access
+    region: Singapore
+    countries:
+      - Singapore
+
+  mycareersfuture:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: false
+    live_status: unknown
+    region: Singapore
+    countries:
+      - Singapore
+
+  jobstreet:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: false
+    live_status: unknown
+    region: Singapore
+    countries:
+      - Singapore
+
+  seek:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: false
+    live_status: unknown
+    region: Australia
+    countries:
+      - Australia
+
+  naukri:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: false
+    live_status: unknown
+    region: India
+    countries:
+      - India
+
+  remote_us:
+    implemented: false
+    enabled: false
+    fixture_tested: false
+    live_tested: false
+    live_status: disabled
+    region: Global / US
+    countries: []
+
+  weworkremotely:
+    implemented: true
+    enabled: true
+    fixture_tested: true
+    live_tested: true
+    live_status: blocked   # live probe hit a challenge marker (anti-bot); no bypass attempted
+    region: United States
+    countries:
+      - United States
+    remote: true
+    source_group: US_REMOTE
+
+# Source groups: which sources collectively serve a region (Stage D4C).
+source_groups:
+  Singapore:
+    sources: [linkedin, mycareersfuture, jobstreet]
+    status: IMPLEMENTED
+  Australia:
+    sources: [seek]
+    status: IMPLEMENTED
+  India:
+    sources: [naukri]
+    status: IMPLEMENTED
+  US_REMOTE:
+    sources: [weworkremotely]
+    status: IMPLEMENTED

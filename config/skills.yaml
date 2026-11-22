@@ -1,0 +1,79 @@
+skills:
+  programming:
+    - canonical: Python
+    - canonical: Java
+    - canonical: JavaScript
+      aliases: [JS]
+    - canonical: TypeScript
+      aliases: [TS]
+    - canonical: Go
+      aliases: [Golang]
+    - canonical: C#
+      aliases: [CSharp, C sharp]
+    - canonical: C++
+    - canonical: PHP
+    - canonical: Ruby
+    - canonical: Rust
+    - canonical: Swift
+    - canonical: Kotlin
+    - canonical: SQL
+
+  frontend:
+    - canonical: React
+      aliases: [React.js, ReactJS]
+    - canonical: Next.js
+      aliases: [NextJS, Next]
+    - canonical: Angular
+      aliases: [AngularJS]
+    - canonical: Vue.js
+      aliases: [Vue, VueJS]
+    - canonical: Tailwind CSS
+      aliases: [Tailwind]
+    - canonical: HTML
+    - canonical: CSS
+    - canonical: Redux
+
+  backend:
+    - canonical: Node.js
+      aliases: [NodeJS, Node]
+    - canonical: FastAPI
+    - canonical: Django
+    - canonical: Spring Boot
+      aliases: [Spring]
+    - canonical: .NET
+      aliases: [Dotnet, .NET Core]
+    - canonical: Express
+    - canonical: GraphQL
+    - canonical: REST API
+      aliases: [REST]
+
+  cloud:
+    - canonical: AWS
+      aliases: [Amazon Web Services]
+    - canonical: Azure
+      aliases: [Microsoft Azure]
+    - canonical: Google Cloud
+      aliases: [GCP, Google Cloud Platform]
+    - canonical: Docker
+    - canonical: Kubernetes
+      aliases: [K8s]
+    - canonical: Terraform
+
+  data:
+    - canonical: PostgreSQL
+      aliases: [Postgres, Postgresql]
+    - canonical: MySQL
+    - canonical: MongoDB
+      aliases: [Mongo]
+    - canonical: Redis
+    - canonical: Spark
+      aliases: [Apache Spark]
+    - canonical: Snowflake
+    - canonical: Kafka
+
+  ai_ml:
+    - canonical: PyTorch
+    - canonical: TensorFlow
+    - canonical: OpenAI
+    - canonical: Hugging Face
+    - canonical: Scikit-learn

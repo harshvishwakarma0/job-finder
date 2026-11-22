@@ -1,0 +1,60 @@
+# Naukri India selector chains (PRD sections 17-18, Stage D4B).
+# Ordered fallbacks: the first selector in each chain that matches wins.
+# Prefer data attributes -> semantic attributes -> stable classes -> structure.
+
+job_card:
+  - "article[data-job-id]"
+  - "article.jobTuple"
+  - ".srp-jobtuple-wrapper"
+  - "article[class*='jobTuple']"
+
+title:
+  - "a.title"
+  - "a[class*='title']"
+  - ".jobTitle a"
+  - "h2.title"
+  - "a[title]"
+
+company:
+  - "a.subTitle"
+  - ".companyInfo a"
+  - "span.companyInfo"
+  - ".company-name"
+
+location:
+  - "li.location"
+  - "span.location"
+  - ".loc span"
+  - ".jobTupleHeader span[title]"
+
+date:
+  - "span.job-post-day"
+  - ".date span"
+  - "span[class*='placeholderColor']"
+  - ".listing-date"
+
+url:
+  - "a.title"
+  - "a[class*='title']"
+  - ".jobTitle a"
+
+description:
+  - ".job-description"
+  - "#job-desc"
+  - "section.job-desc"
+  - ".jd-desc"
+
+employment_type:
+  - "li.emptype"
+  - "span.emptype"
+  - ".jobTupleHeader .tag"
+
+workplace_type:
+  - "li[class*='remote']"
+  - "span[class*='workMode']"
+  - ".workplace-type"
+
+salary_text:
+  - "li.salary"
+  - "span.salary"
+  - ".salary-info"

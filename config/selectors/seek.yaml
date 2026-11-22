@@ -1,0 +1,50 @@
+# SEEK Australia selector chains (PRD sections 17-18, Stage D4A).
+# Ordered fallbacks: the first selector in each chain that matches wins.
+# Prefer data attributes -> semantic attributes -> stable classes -> structure.
+
+job_card:
+  - "article[data-card-type='JobCard']"
+  - "article[data-automation='normalJob']"
+  - ".job-card"
+
+title:
+  - "a[data-automation='jobTitle']"
+  - "h1[data-automation='jobTitle']"
+  - ".job-title"
+
+company:
+  - "a[data-automation='jobCompany']"
+  - "span[data-automation='jobCompany']"
+  - ".company-name"
+
+location:
+  - "span[data-automation='jobLocation']"
+  - "a[data-automation='jobLocation']"
+  - ".location"
+
+date:
+  - "span[data-automation='jobListingDate']"
+  - "time"
+  - ".posted-date"
+
+url:
+  - "a[data-automation='jobTitle']"
+  - "a[href*='/job/']"
+  - ".job-link"
+
+description:
+  - "div[data-automation='jobDescription']"
+  - ".job-description"
+  - ".description"
+
+employment_type:
+  - "span[data-automation='jobWorkType']"
+  - ".employment-type"
+
+workplace_type:
+  - "span[data-automation='jobWorkplaceType']"
+  - ".workplace-type"
+
+salary_text:
+  - "span[data-automation='jobSalary']"
+  - ".salary-range"

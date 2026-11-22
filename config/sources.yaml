@@ -1,0 +1,201 @@
+sources:
+  linkedin:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 10
+    config:
+      location:
+        country: Singapore
+        city: Singapore
+      keywords:
+        - software engineer
+        - software developer
+        - frontend developer
+        - backend developer
+        - full stack developer
+        - data engineer
+        - devops engineer
+        - cloud engineer
+        - platform engineer
+        - machine learning engineer
+        - cybersecurity engineer
+      browser:
+        headless: true
+      proxy:
+        enabled: true
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      # card: use listing-card text (no extra requests)
+      # detail: open each job page to read description/employment/workplace
+      description:
+        mode: card
+      # optional per-source pacing override; falls back to settings.yaml rate_limit
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  jobstreet:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 10
+    config:
+      location:
+        country: Singapore
+        city: Singapore
+      keywords:
+        - software engineer
+        - software developer
+        - frontend developer
+        - backend developer
+        - full stack developer
+        - data engineer
+        - devops engineer
+        - cloud engineer
+        - platform engineer
+        - machine learning engineer
+        - cybersecurity engineer
+      browser:
+        headless: true
+      proxy:
+        enabled: false
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      description:
+        mode: detail
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  mycareersfuture:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 10
+    config:
+      location:
+        country: Singapore
+        city: Singapore
+      keywords:
+        - software engineer
+        - software developer
+        - frontend developer
+        - backend developer
+        - full stack developer
+        - data engineer
+        - devops engineer
+        - cloud engineer
+        - platform engineer
+        - machine learning engineer
+        - cybersecurity engineer
+      browser:
+        headless: true
+      proxy:
+        enabled: false
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      description:
+        mode: detail
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  naukri:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 10
+    config:
+      location:
+        country: India
+        city: Bengaluru
+      keywords:
+        - software engineer
+        - software developer
+        - frontend developer
+        - backend developer
+        - full stack developer
+        - data engineer
+        - devops engineer
+        - cloud engineer
+        - platform engineer
+        - machine learning engineer
+        - cybersecurity engineer
+      browser:
+        headless: true
+      proxy:
+        enabled: false
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      description:
+        mode: detail
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  seek:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 10
+    config:
+      location:
+        country: Australia
+        city: Sydney
+      keywords:
+        - software engineer
+        - software developer
+        - frontend developer
+        - backend developer
+        - full stack developer
+        - data engineer
+        - devops engineer
+        - cloud engineer
+        - platform engineer
+        - machine learning engineer
+        - cybersecurity engineer
+      browser:
+        headless: true
+      proxy:
+        enabled: false
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      description:
+        mode: detail
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  weworkremotely:
+    enabled: true
+    max_jobs_per_query: 100
+    max_pages: 1
+    config:
+      location:
+        country: United States
+      # WWR category pages have no verified server-side country filter;
+      # crawl these category pages and let the global location filter decide.
+      categories:
+        technology:
+          - remote-programming-jobs
+          - remote-devops-sysadmin-jobs
+          - remote-data-jobs
+      browser:
+        headless: true
+      proxy:
+        enabled: false
+      timeouts:
+        navigation_ms: 30000
+        selector_ms: 10000
+      description:
+        mode: detail
+      # WWR pagination (?page=N) is unverified; keep pagination off (honest).
+      pagination:
+        enabled: false
+      rate_limit:
+        min_delay_seconds: 1.5
+        max_delay_seconds: 3.5
+        concurrency: 1
+  remote_us:
+    enabled: false

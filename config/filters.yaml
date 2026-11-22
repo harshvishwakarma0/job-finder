@@ -1,0 +1,32 @@
+# Filter rules (PRD section 11). New categories are configuration-only.
+categories:
+  software_engineering:
+    include:
+      - software engineer
+      - software developer
+      - backend developer
+      - frontend developer
+      - full stack developer
+  data:
+    include:
+      - data engineer
+      - data scientist
+      - analytics engineer
+  infrastructure:
+    include:
+      - devops engineer
+      - cloud engineer
+      - site reliability engineer
+      - platform engineer
+
+exclude_title_keywords:
+  - salesperson
+  - sales executive
+  - recruiter
+
+location:
+  countries:
+    - Singapore
+    - Australia
+    - India
+    - United States

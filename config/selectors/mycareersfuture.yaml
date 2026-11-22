@@ -1,0 +1,50 @@
+# MyCareersFuture Singapore selector chains (PRD sections 17-18, Stage D2).
+# Ordered fallbacks: the first selector in each chain that matches wins.
+# Prefer data attributes -> semantic attributes -> stable classes -> structure.
+
+job_card:
+  - "div[data-testid='job-card']"
+  - ".job-card"
+  - ".card"
+
+title:
+  - "span[data-testid='job-card__title']"
+  - "h3.job-card__title"
+  - ".job-title"
+
+company:
+  - "p[data-testid='company-name']"
+  - ".company-name"
+  - ".company"
+
+location:
+  - "span[data-testid='location']"
+  - ".job-location"
+  - ".location"
+
+date:
+  - "span[data-testid='posted-date']"
+  - "time"
+  - ".posted-date"
+
+url:
+  - "a[data-testid='job-card__link']"
+  - "a.job-card-link"
+  - "a[href*='/job/']"
+
+description:
+  - "div[data-testid='job-description']"
+  - ".job-description"
+  - ".description"
+
+employment_type:
+  - "span[data-testid='employment-type']"
+  - ".employment-type"
+
+workplace_type:
+  - "span[data-testid='workplace-type']"
+  - ".workplace-type"
+
+salary_text:
+  - "span[data-testid='salary']"
+  - ".salary-range"

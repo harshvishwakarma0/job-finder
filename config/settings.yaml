@@ -1,0 +1,11 @@
+output_dir: output
+timezone: Asia/Singapore
+
+# Consumed by source adapters (stage C). Documented per PRD section 14.
+rate_limit:
+  min_delay_seconds: 1.5
+  max_delay_seconds: 4.0
+  concurrency: 2
+  max_retries: 3
+  backoff_base_seconds: 2.0
+  jitter_seconds: 0.5

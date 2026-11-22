@@ -1,0 +1,58 @@
+# We Work Remotely selector chains (Stage D4C).
+# Ordered fallbacks: the first selector in each chain that matches wins.
+# Prefer data attributes -> semantic attributes -> stable classes -> structure.
+# Edit this file, never the parser, when WWR changes markup.
+# Run: python run.py validate-selectors --source weworkremotely
+
+# Listing pages (https://weworkremotely.com/categories/<slug>):
+#   featured jobs render as <li class="feature">, regular ones as <li class="new">.
+job_card:
+  - "li.feature"
+  - "li.new"
+  - "li.featured"
+  - ".jobs li"
+
+title:
+  - ".feature__job-info__title"
+  - ".job-list__info__title"
+  - ".job-info__title"
+  - ".title"
+
+company:
+  - ".feature__job-info__company"
+  - ".job-list__info__company"
+  - ".job-info__company"
+  - ".company"
+
+location:
+  - ".feature__job-info__footer__location"
+  - ".job-list__info__footer__location"
+  - "[class*='location']"
+
+date:
+  - ".feature__job-info__footer__time"
+  - ".job-list__info__footer__time"
+  - "time"
+  - ".time"
+
+url:
+  - "a.preventLink"
+  - "a[href*='/remote-jobs/']"
+  - "a.job-link"
+
+# Detail pages (https://weworkremotely.com/remote-jobs/<company>/<slug>).
+description:
+  - "div.job_description"
+  - ".job_description"
+  - "[data-automation='jobDescription']"
+
+# Sidebar rows render as <div class="job_detail"><span>label</span><span>value</span></div>;
+# the parser picks the row whose label says "Job type".
+employment_type:
+  - "div.job_detail"
+  - ".job-type"
+
+# Sidebar row labelled "Compensation".
+salary_text:
+  - "div.job_detail"
+  - ".compensation"

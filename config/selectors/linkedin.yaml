@@ -1,0 +1,41 @@
+# LinkedIn selector chains (PRD section 17).
+# Ordered fallbacks: the first selector in each chain that matches wins.
+# Prefer data attributes -> semantic attributes -> stable classes -> structure.
+# Edit this file, never the parser, when LinkedIn changes markup.
+# Run: python run.py validate-selectors --source linkedin
+job_card:
+  - "[data-job-id]"
+  - ".base-search-card"
+
+title:
+  - "h3.base-search-card__title"
+  - ".job-card-list__title"
+  - "a.base-card__full-link"
+
+company:
+  - "h4.base-search-card__subtitle"
+  - "a[data-tracking-control-name*='company']"
+  - ".job-card-list__company"
+
+location:
+  - ".job-search-card__location"
+  - ".job-card-list__location"
+  - "span[class*='location']"
+
+date:
+  - "time"
+
+url:
+  - "a.base-card__full-link"
+  - "a.job-card-container__link"
+  - "a[href*='/jobs/view/']"
+
+description:
+  - ".job-details-jobs-unified-description-container"
+  - ".show-more-less-html"
+
+employment_type:
+  - "span[data-testid='job-details-employment-type']"
+
+workplace_type:
+  - "span[data-testid='job-details-workplace-type']"
