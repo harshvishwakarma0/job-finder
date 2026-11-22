@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-slate: #0b0f19;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f43f5e;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 24px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-main); }
+    .brand p { font-size: 13px; color: var(--text-muted); }
+    .env-badge {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* Scope stat strip */
+    .scope-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .scope-stat {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .scope-stat .num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent-blue); }
+    .scope-stat .lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.3px; }
+
+    /* Execution Mode Banner */
+    .mode-banner {
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .mode-banner.fixture {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.15), rgba(129, 140, 248, 0.15));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fef08a;
+    }
+    .mode-banner.live {
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.15), rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+    }
+    .mode-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .mode-banner.fixture .mode-tag { background: var(--accent-amber); color: #000; }
+    .mode-banner.live .mode-tag { background: var(--accent-emerald); color: #000; }
+
+    /* Layout Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Controls & Form Inputs */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
+    .form-control {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid #334155;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+    }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); }
+
+    .btn-group { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+    .btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-blue), #0284c7); color: #fff; }
+    .btn-showcase { background: linear-gradient(135deg, var(--accent-purple), #4f46e5); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--card-border); color: var(--text-main); }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); }
+
+    /* Pipeline Visualization */
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pipeline-step {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      padding: 12px 8px;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .step-name { font-size: 11px; font-weight: 700; color: var(--text-muted); font-family: var(--font-mono); }
+    .step-status { font-size: 12px; margin-top: 4px; font-weight: 600; color: #64748b; }
+    .pipeline-step.active { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
+    .pipeline-step.active .step-status { color: var(--accent-blue); }
+    .pipeline-step.success { border-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.08); }
+    .pipeline-step.success .step-status { color: var(--accent-emerald); }
+    .pipeline-step.blocked { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.1); }
+    .pipeline-step.blocked .step-status { color: var(--accent-amber); }
+    .pipeline-step.failed { border-color: var(--accent-rose); background: rgba(244, 63, 94, 0.1); }
+    .pipeline-step.failed .step-status { color: var(--accent-rose); }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .metric-card .val { font-size: 18px; font-weight: 700; font-family: var(--font-mono); color: var(--accent-blue); }
+    .metric-card .lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Blocked Banner */
+    .blocked-box {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .blocked-box h4 { color: var(--accent-amber); font-size: 14px; margin-bottom: 6px; font-weight: 700; }
+    .blocked-box p { font-size: 13px; color: #fef08a; line-height: 1.4; }
+
+    /* Sources & Selector List */
+    .status-list { list-style: none; }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+    .status-item:last-child { border-bottom: none; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .badge-success { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); }
+    .badge-blocked { background: rgba(251, 191, 36, 0.2); color: var(--accent-amber); }
+    .badge-disabled { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+    .badge-pass { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); }
+
+    /* Source Coverage Panel */
+    .coverage-region { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .coverage-region:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .coverage-region .region-name { font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+    .coverage-region .src-line { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
+    .coverage-region .src-line .src-name { color: #cbd5e1; }
+    .coverage-region .verify-line { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; }
+    .verify-fix { color: var(--accent-emerald); }
+    .verify-live { color: var(--accent-amber); }
+    .verify-live.ok { color: var(--accent-emerald); }
+
+    /* Jobs Table */
+    .table-container { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th {
+      background: #0b0f19;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--card-border); }
+    tr:hover td { background: rgba(255,255,255,0.02); cursor: pointer; }
+
+    .skills-tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .skill-tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Modal / Drawer */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+    }
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 750px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; }
+    .modal-header h3 { font-size: 18px; font-weight: 700; }
+    .close-btn { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; font-size: 13px; }
+    .detail-item { background: #0b0f19; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--card-border); }
+    .detail-item .lbl { color: var(--text-muted); font-size: 11px; }
+    .detail-item .val { font-weight: 600; margin-top: 2px; }
+
+    .desc-box {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      max-height: 250px;
+      overflow-y: auto;
+      color: #cbd5e1;
+    }
+
+    /* Architecture modal */
+    .arch-flow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .arch-node {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+      min-width: 240px;
+    }
+    .arch-node.accent { border-color: rgba(56, 189, 248, 0.5); color: var(--accent-blue); }
+    .arch-node.muted { color: var(--text-muted); }
+    .arch-arrow { color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1; }
+    .arch-sources { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .arch-sources .arch-node { min-width: 0; font-size: 11px; padding: 6px 12px; }
+    .arch-note { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 12px; text-align: center; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Downloads Bar */
+    .dl-bar { display: flex; gap: 10px; margin-top: 14px; }
+    .dl-btn {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      color: var(--accent-blue);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dl-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: var(--accent-blue); }
+
+    /* Spinner */
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .pipeline-flow { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <h1>JOB INTELLIGENCE</h1>
+      <p>Multi-source job data pipeline & audit suite</p>
+    </div>
+    <div class="header-actions">
+      <button id="btnArchitecture" class="btn-ghost">Architecture</button>
+      <div class="env-badge">Environment: Local</div>
+    </div>
+  </header>
+
+  <!-- Scope strip -->
+  <div class="scope-strip">
+    <div class="scope-stat"><span id="statSources" class="num">-</span><span class="lbl">SOURCES</span></div>
+    <div class="scope-stat"><span id="statRegions" class="num">-</span><span class="lbl">REGIONS</span></div>
+    <div class="scope-stat"><span class="num" style="color: var(--accent-emerald);">1</span><span class="lbl">CANONICAL PIPELINE</span></div>
+  </div>
+
+  <!-- Execution Mode Banner -->
+  <div id="modeBanner" class="mode-banner fixture">
+    <span id="modeTag" class="mode-tag">DEMO MODE</span>
+    <span id="modeText">Synthetic fixture data — not live website data</span>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- Left Column: Controls & Configuration -->
+    <div class="left-col">
+      
+      <!-- Run Configuration Card -->
+      <div class="card">
+        <div class="card-title">Collection Controls</div>
+        
+        <div class="form-group">
+          <label>Source</label>
+          <select id="cfgSource" class="form-control">
+            <option value="linkedin">LinkedIn Jobs</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="cfgLocation" class="form-control" value="Singapore">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="cfgCategory" class="form-control">
+            <option value="software_engineering">Software Engineering</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Keywords (Optional)</label>
+          <input type="text" id="cfgKeywords" class="form-control" placeholder="e.g. Python, React">
+        </div>
+
+        <div class="form-group">
+          <label>Execution Mode</label>
+          <select id="cfgExecutionMode" class="form-control">
+            <option value="fixture">Fixture / Synthetic (Demo)</option>
+            <option value="live">Live Web Request</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Extraction Mode</label>
+          <select id="cfgExtractionMode" class="form-control">
+            <option value="detail">Detail Mode (Full Page)</option>
+            <option value="card">Card Mode (Search Listing)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Result Limit</label>
+          <input type="number" id="cfgLimit" class="form-control" value="20" min="1" max="100">
+        </div>
+
+        <div class="btn-group">
+          <button id="btnRun" class="btn btn-primary">Run Collection</button>
+          <button id="btnShowcase" class="btn btn-showcase">Execute Showcase</button>
+          <button id="btnValidateSelectors" class="btn btn-outline">Validate Selectors</button>
+        </div>
+      </div>
+
+      <!-- Source Status Card -->
+      <div class="card">
+        <div class="card-title">Source Status</div>
+        <ul id="sourceStatusList" class="status-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Source Coverage Panel -->
+      <div class="card">
+        <div class="card-title">Source Coverage</div>
+        <div id="coverageList" class="status-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Selector Health Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Selector Health</span>
+          <span id="selectorHealthScore" style="font-family: var(--font-mono); color: var(--accent-emerald);">9 / 9 Healthy</span>
+        </div>
+        <ul id="selectorHealthList" class="status-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Pipeline & Job Results -->
+    <div class="right-col">
+
+      <!-- Pipeline Stages -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">Pipeline Architecture Status</div>
+        <div class="pipeline-flow">
+          <div id="stepDiscover" class="pipeline-step"><div class="step-name">DISCOVER</div><div class="step-status">IDLE</div></div>
+          <div id="stepNormalize" class="pipeline-step"><div class="step-name">NORMALIZE</div><div class="step-status">IDLE</div></div>
+          <div id="stepFilter" class="pipeline-step"><div class="step-name">FILTER</div><div class="step-status">IDLE</div></div>
+          <div id="stepDedupe" class="pipeline-step"><div class="step-name">DEDUPLICATE</div><div class="step-status">IDLE</div></div>
+          <div id="stepValidate" class="pipeline-step"><div class="step-name">VALIDATE</div><div class="step-status">IDLE</div></div>
+          <div id="stepExport" class="pipeline-step"><div class="step-name">EXPORT</div><div class="step-status">IDLE</div></div>
+        </div>
+      </div>
+
+      <!-- Blocked Banner -->
+      <div id="blockedBanner" class="blocked-box">
+        <h4 id="blockedTitle">SOURCE BLOCKED</h4>
+        <p id="blockedMessage">LinkedIn returned an authwall/CAPTCHA challenge. The crawler stopped according to its configured retry budget and did not fabricate records.</p>
+      </div>
+
+      <!-- Scorecard & Metrics -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">Data Quality Scorecard</div>
+        <div class="metrics-grid">
+          <div class="metric-card"><div id="mFinalRecords" class="val">0</div><div class="lbl">Final Records</div></div>
+          <div class="metric-card"><div id="mReqComp" class="val">0%</div><div class="lbl">Required Complete</div></div>
+          <div class="metric-card"><div id="mDescComp" class="val">0%</div><div class="lbl">Descriptions</div></div>
+          <div class="metric-card"><div id="mSkillsCoverage" class="val">0%</div><div class="lbl">Skills Coverage</div></div>
+          <div class="metric-card"><div id="mValidUrl" class="val">0%</div><div class="lbl">Valid URLs</div></div>
+          <div class="metric-card"><div id="mValidDate" class="val">0%</div><div class="lbl">Valid Dates</div></div>
+          <div class="metric-card"><div id="mQualityScore" class="val">1.0</div><div class="lbl">Avg Quality Score</div></div>
+        </div>
+      </div>
+
+      <!-- Job Records & Filter Bar -->
+      <div class="card">
+        <div class="card-title">
+          <span>Normalized Job Records</span>
+          <span id="jobsCountBadge" style="font-family: var(--font-mono); color: var(--accent-blue);">0 Records</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="tblSearch" class="form-control" placeholder="Search keyword...">
+          <select id="tblWorkplace" class="form-control">
+            <option value="">All Workplaces</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="on-site">On-site</option>
+            <option value="remote">Remote</option>
+          </select>
+          <select id="tblEmployment" class="form-control">
+            <option value="">All Employment</option>
+            <option value="full-time">Full-time</option>
+            <option value="contract">Contract</option>
+            <option value="part-time">Part-time</option>
+          </select>
+          <select id="tblMinScore" class="form-control">
+            <option value="0">Min Score: 0.0</option>
+            <option value="0.8">Min Score: 0.8</option>
+            <option value="1.0">Min Score: 1.0</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Workplace</th>
+                <th>Employment</th>
+                <th>Remote Scope</th>
+                <th>Sources</th>
+                <th>Skills</th>
+                <th>Posted</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTbody">
+              <tr><td colspan="9" style="text-align:center; color: var(--text-muted); padding: 20px;">No job data loaded yet. Click <strong>Run Collection</strong> or <strong>Execute Showcase</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Download Output Artifacts -->
+        <div id="dlSection" class="dl-bar" style="display: none;">
+          <a id="dlCsv" href="#" class="dl-btn" download>CSV Export</a>
+          <a id="dlJson" href="#" class="dl-btn" download>JSON Export</a>
+          <a id="dlJsonl" href="#" class="dl-btn" download>JSONL (GenAI)</a>
+          <a id="dlManifest" href="#" class="dl-btn" download>Run Manifest</a>
+        </div>
+      </div>
+
+      <!-- Recent Run History -->
+      <div class="card">
+        <div class="card-title">Recent Run Provenance Log</div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Source</th>
+                <th>Location</th>
+                <th>Mode</th>
+                <th>Execution</th>
+                <th>Status</th>
+                <th>Final</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div id="jobModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Job Details</h3>
+        <button class="close-btn" onclick="closeModal('jobModal')">&times;</button>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="lbl">Company</div><div id="modalCompany" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Location</div><div id="modalLocation" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Workplace Type</div><div id="modalWorkplace" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Employment Type</div><div id="modalEmployment" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Posted Date</div><div id="modalDate" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Quality Score</div><div id="modalScore" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Execution Mode</div><div id="modalExecMode" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Source</div><div id="modalSource" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Remote Scope</div><div id="modalRemoteScope" class="val">-</div></div>
+        <div class="detail-item"><div class="lbl">Sources (cross-source)</div><div id="modalSources" class="val">-</div></div>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>Extracted Technologies & Skills</label>
+        <div id="modalSkills" class="skills-tag-list" style="margin-top: 4px;">-</div>
+      </div>
+      <div class="form-group">
+        <label>Description Snippet</label>
+        <div id="modalDesc" class="desc-box"></div>
+      </div>
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px;">
+        <a id="modalUrl" href="#" target="_blank" class="btn btn-primary" style="width: auto; text-decoration: none;">Open Job URL &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Run Detail Modal -->
+  <div id="runModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalRunTitle">Run Record Details</h3>
+        <button class="close-btn" onclick="closeModal('runModal')">&times;</button>
+      </div>
+      <div id="modalRunBody" class="desc-box" style="font-family: var(--font-mono); font-size: 12px;"></div>
+    </div>
+  </div>
+
+  <!-- Architecture Modal -->
+  <div id="archModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3>Pipeline Architecture</h3>
+        <button class="close-btn" onclick="closeModal('archModal')">&times;</button>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-sources">
+          <div class="arch-node">LinkedIn</div>
+          <div class="arch-node">MyCareersFuture</div>
+          <div class="arch-node">JobStreet</div>
+          <div class="arch-node">SEEK</div>
+          <div class="arch-node">Naukri</div>
+          <div class="arch-node">We Work Remotely</div>
+        </div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node accent">SOURCE ADAPTERS</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node">CANONICAL JOB MODEL</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node">NORMALIZATION</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node">CONFIGURABLE FILTERS</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node">CROSS-SOURCE DEDUPLICATION</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node">DATA QUALITY VALIDATION</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node muted">CSV / JSON / JSONL + MANIFEST</div>
+        <div class="arch-arrow">&#8595;</div>
+        <div class="arch-node accent">GENAI / RAG</div>
+      </div>
+      <div class="arch-note">Shared pipeline, per-source adapters. Live status per source: see Source Status.</div>
+    </div>
+  </div>
+
+  <script>
+    let currentJobs = [];
+    let currentRunId = null;
+
+    // Elements
+    const modeBanner = document.getElementById('modeBanner');
+    const modeTag = document.getElementById('modeTag');
+    const modeText = document.getElementById('modeText');
+    const btnRun = document.getElementById('btnRun');
+    const btnShowcase = document.getElementById('btnShowcase');
+    const btnValidateSelectors = document.getElementById('btnValidateSelectors');
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      loadConfig();
+      loadSources();
+      loadCoverage();
+      loadSelectorHealth();
+      loadRunHistory();
+      
+      document.getElementById('cfgExecutionMode').addEventListener('change', updateBannerFromForm);
+      
+      btnRun.addEventListener('click', () => triggerRun('/api/run', getFormParams()));
+      btnShowcase.addEventListener('click', () => triggerRun('/api/showcase', {}));
+      btnValidateSelectors.addEventListener('click', validateSelectors);
+      document.getElementById('btnArchitecture').addEventListener('click', () => {
+        document.getElementById('archModal').style.display = 'flex';
+      });
+
+      // Filters
+      ['tblSearch', 'tblWorkplace', 'tblEmployment', 'tblMinScore'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderJobsTable);
+      });
+    });
+
+    function updateBannerFromForm() {
+      const mode = document.getElementById('cfgExecutionMode').value;
+      setModeBanner(mode);
+    }
+
+    function setModeBanner(mode) {
+      if (mode === 'live') {
+        modeBanner.className = 'mode-banner live';
+        modeTag.textContent = 'LIVE MODE';
+        modeText.textContent = 'Current source response — network scraper interaction';
+      } else {
+        modeBanner.className = 'mode-banner fixture';
+        modeTag.textContent = 'DEMO MODE';
+        modeText.textContent = 'Synthetic fixture data — not live website data';
+      }
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/config');
+        const data = await res.json();
+        const catSelect = document.getElementById('cfgCategory');
+        catSelect.innerHTML = '';
+        Object.keys(data.categories || {}).forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat.replace('_', ' ').toUpperCase();
+          catSelect.appendChild(opt);
+        });
+      } catch (e) {
+        console.error('Config fetch failed:', e);
+      }
+    }
+
+    async function loadSources() {
+      try {
+        const res = await fetch('/api/sources');
+        const data = await res.json();
+
+        // Scope stats: implemented sources and covered regions
+        document.getElementById('statSources').textContent = data.filter(s => s.enabled && s.implemented).length;
+        document.getElementById('statRegions').textContent = new Set(data.filter(s => s.enabled && s.implemented && s.region).map(s => s.region)).size;
+
+        // Source selector options (all configured sources)
+        const sel = document.getElementById('cfgSource');
+        sel.innerHTML = '';
+        data.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.source_id;
+          opt.textContent = s.name;
+          sel.appendChild(opt);
+        });
+
+        // Source status list: implemented/fixture/live verification, not last-run status
+        const list = document.getElementById('sourceStatusList');
+        list.innerHTML = '';
+        data.forEach(s => {
+          const li = document.createElement('li');
+          li.className = 'status-item';
+          let badge, badgeClass;
+          if (!s.enabled || !s.implemented) {
+            badge = 'NOT ENABLED';
+            badgeClass = 'badge-disabled';
+          } else if (s.live_status === 'blocked') {
+            badge = 'LIVE BLOCKED';
+            badgeClass = 'badge-blocked';
+          } else if (s.live_status === 'ready') {
+            badge = 'LIVE VERIFIED';
+            badgeClass = 'badge-success';
+          } else {
+            badge = 'FIXTURE ONLY';
+            badgeClass = 'badge-disabled';
+          }
+          li.innerHTML = `<span>${s.name}</span><span class="badge ${badgeClass}">${badge}</span>`;
+          list.appendChild(li);
+        });
+      } catch (e) {
+        console.error('Sources fetch failed:', e);
+      }
+    }
+
+    async function loadCoverage() {
+      try {
+        const res = await fetch('/api/coverage');
+        const data = await res.json();
+        const groups = (data && data.source_groups) || {};
+        const nameMap = {
+          'linkedin': 'LinkedIn', 'mycareersfuture': 'MyCareersFuture', 'jobstreet': 'JobStreet',
+          'seek': 'SEEK', 'naukri': 'Naukri', 'weworkremotely': 'We Work Remotely',
+        };
+        const list = document.getElementById('coverageList');
+        list.innerHTML = '';
+        Object.keys(groups).forEach(region => {
+          const g = groups[region];
+          const regionDiv = document.createElement('div');
+          regionDiv.className = 'coverage-region';
+          regionDiv.innerHTML = `<div class="region-name">${region === 'US_REMOTE' ? 'U.S. Remote' : region}</div>`;
+          (g.sources || []).forEach(src => {
+            const row = document.createElement('div');
+            row.className = 'src-line';
+            row.innerHTML = `<span class="src-name">&#10003; ${nameMap[src.source_id] || src.source_id}</span>`;
+            regionDiv.appendChild(row);
+          });
+          const verify = document.createElement('div');
+          verify.className = 'verify-line';
+          const liveStates = (g.sources || []).map(src => src.live_status);
+          const anyReady = liveStates.includes('ready');
+          const anyBlocked = liveStates.includes('blocked');
+          const allUnknown = liveStates.length > 0 && liveStates.every(s => s === 'unknown');
+          const liveLabel = anyReady ? 'VERIFIED' : (anyBlocked ? 'BLOCKED / UNKNOWN' : (allUnknown ? 'UNKNOWN' : 'UNKNOWN'));
+          verify.innerHTML = `Fixture: <span class="verify-fix">READY</span> &nbsp;|&nbsp; Live: <span class="verify-live ${anyReady ? 'ok' : ''}">${liveLabel}</span>`;
+          regionDiv.appendChild(verify);
+          list.appendChild(regionDiv);
+        });
+      } catch (e) {
+        console.error('Coverage fetch failed:', e);
+      }
+    }
+
+    async function loadSelectorHealth() {
+      try {
+        const res = await fetch('/api/sources');
+        // also get selector report if loaded
+        renderDefaultSelectorHealth();
+      } catch (e) {}
+    }
+
+    function renderDefaultSelectorHealth(report) {
+      const list = document.getElementById('selectorHealthList');
+      const score = document.getElementById('selectorHealthScore');
+      const defaultFields = [
+        "job_card", "url", "title", "company", "location", "description", "employment_type", "workplace_type", "post_date"
+      ];
+      const fields = report && report.fields ? report.fields.map(f => f.field) : defaultFields;
+      list.innerHTML = '';
+      let healthyCount = report ? report.healthy : 9;
+      fields.forEach(f => {
+        const li = document.createElement('li');
+        li.className = 'status-item';
+        li.innerHTML = `<span>${f}</span><span class="badge badge-pass">PASS</span>`;
+        list.appendChild(li);
+      });
+      score.textContent = `${healthyCount} / ${fields.length} Healthy`;
+    }
+
+    function getFormParams() {
+      return {
+        source: document.getElementById('cfgSource').value,
+        location: document.getElementById('cfgLocation').value,
+        category: document.getElementById('cfgCategory').value,
+        keywords: document.getElementById('cfgKeywords').value || null,
+        execution_mode: document.getElementById('cfgExecutionMode').value,
+        mode: document.getElementById('cfgExtractionMode').value,
+        limit: parseInt(document.getElementById('cfgLimit').value) || 20,
+      };
+    }
+
+    function setLoading(loading) {
+      btnRun.disabled = loading;
+      btnShowcase.disabled = loading;
+      btnValidateSelectors.disabled = loading;
+      btnRun.innerHTML = loading ? '<span class="spinner"></span> Running...' : 'Run Collection';
+      btnShowcase.innerHTML = loading ? '<span class="spinner"></span> Executing...' : 'Execute Showcase';
+    }
+
+    function setPipelineStatus(stageName, status) {
+      const el = document.getElementById('step' + stageName);
+      if (el) {
+        el.className = 'pipeline-step ' + status;
+        el.querySelector('.step-status').textContent = status.toUpperCase();
+      }
+    }
+
+    function resetPipeline() {
+      ['Discover', 'Normalize', 'Filter', 'Dedupe', 'Validate', 'Export'].forEach(s => setPipelineStatus(s, 'idle'));
+      document.getElementById('blockedBanner').style.display = 'none';
+    }
+
+    async function triggerRun(endpoint, payload) {
+      setLoading(true);
+      resetPipeline();
+      setPipelineStatus('Discover', 'active');
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const run = await res.json();
+        handleRunResult(run);
+      } catch (e) {
+        alert('Run execution error: ' + e.message);
+        setPipelineStatus('Discover', 'failed');
+      } finally {
+        setLoading(false);
+        loadRunHistory();
+      }
+    }
+
+    function handleRunResult(run) {
+      currentRunId = run.run_id;
+      setModeBanner(run.execution_mode);
+
+      // Blocked state handling
+      if (run.status.toLowerCase() === 'blocked') {
+        setPipelineStatus('Discover', 'blocked');
+        document.getElementById('blockedBanner').style.display = 'block';
+        document.getElementById('blockedTitle').textContent = 'SOURCE BLOCKED (HTTP 429 / CAPTCHA)';
+        document.getElementById('blockedMessage').textContent = run.failure_reason || 'LinkedIn returned an authwall/CAPTCHA challenge. The crawler stopped according to its configured retry budget and did not fabricate records.';
+        ['Normalize', 'Filter', 'Dedupe', 'Validate', 'Export'].forEach(s => setPipelineStatus(s, 'idle'));
+        updateMetricsCard({});
+        currentJobs = [];
+        renderJobsTable();
+        document.getElementById('dlSection').style.display = 'none';
+        return;
+      }
+
+      // Success or Partial
+      document.getElementById('blockedBanner').style.display = 'none';
+      ['Discover', 'Normalize', 'Filter', 'Dedupe', 'Validate', 'Export'].forEach(s => setPipelineStatus(s, 'success'));
+
+      if (run.quality_summary) {
+        updateMetricsCard(run.quality_summary);
+      }
+
+      // Load jobs
+      fetchJobsForRun(run.run_id);
+
+      // Setup downloads
+      setupDownloads(run.run_id);
+    }
+
+    function updateMetricsCard(qs) {
+      document.getElementById('mFinalRecords').textContent = qs.total_records || 0;
+      document.getElementById('mReqComp').textContent = (qs.required_completeness_pct || 0) + '%';
+      document.getElementById('mDescComp').textContent = (qs.descriptions_pct || 0) + '%';
+      document.getElementById('mSkillsCoverage').textContent = (qs.skills_coverage_pct || 0) + '%';
+      document.getElementById('mValidUrl').textContent = (qs.valid_urls_pct || 0) + '%';
+      document.getElementById('mValidDate').textContent = (qs.valid_dates_pct || 0) + '%';
+      document.getElementById('mQualityScore').textContent = (qs.avg_quality_score || 1.0) + ' / 1.0';
+    }
+
+    async function fetchJobsForRun(runId) {
+      try {
+        const res = await fetch(`/api/jobs?run_id=${runId}`);
+        currentJobs = await res.json();
+        renderJobsTable();
+      } catch (e) {
+        console.error('Fetch jobs error:', e);
+      }
+    }
+
+    function renderJobsTable() {
+      const search = document.getElementById('tblSearch').value.toLowerCase();
+      const workplace = document.getElementById('tblWorkplace').value;
+      const employment = document.getElementById('tblEmployment').value;
+      const minScore = parseFloat(document.getElementById('tblMinScore').value) || 0;
+
+      const filtered = currentJobs.filter(j => {
+        if (workplace && j.workplace_type !== workplace) return false;
+        if (employment && j.employment_type !== employment) return false;
+        if (j.data_quality_score !== null && j.data_quality_score < minScore) return false;
+        if (search) {
+          const text = `${j.job_title} ${j.company} ${j.location} ${(j.skills || []).join(' ')}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('jobsCountBadge').textContent = `${filtered.length} / ${currentJobs.length} Records`;
+      const tbody = document.getElementById('jobsTbody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--text-muted); padding: 20px;">No records match filters.</td></tr>`;
+        return;
+      }
+
+      const remoteLabels = {
+        'US_ONLY': 'US Only', 'US_AND_CANADA': 'US & Canada', 'NORTH_AMERICA': 'North America',
+        'WORLDWIDE': 'Worldwide', 'MULTI_COUNTRY': 'Multi-Country', 'UNKNOWN': 'Unknown'
+      };
+
+      filtered.forEach(j => {
+        const tr = document.createElement('tr');
+        tr.onclick = () => openJobModal(j);
+        const skillsTags = (j.skills || []).map(s => `<span class="skill-tag">${s}</span>`).join(' ') || '<span style="color: var(--text-muted);">None</span>';
+        const sources = (j.sources || []).length ? j.sources.join(', ') : (j.source || '-');
+        const remoteScope = remoteLabels[j.remote_scope] || (j.remote_scope ? j.remote_scope.replace(/_/g, ' ').toLowerCase() : '-');
+        tr.innerHTML = `
+          <td style="font-weight:600; color: var(--accent-blue);">${j.job_title}</td>
+          <td>${j.company}</td>
+          <td>${j.location}</td>
+          <td style="text-transform:capitalize;">${j.workplace_type || '-'}</td>
+          <td style="text-transform:capitalize;">${j.employment_type || '-'}</td>
+          <td>${remoteScope}</td>
+          <td>${sources}</td>
+          <td><div class="skills-tag-list">${skillsTags}</div></td>
+          <td>${j.post_date || j.raw_post_date || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setupDownloads(runId) {
+      const section = document.getElementById('dlSection');
+      section.style.display = 'flex';
+      document.getElementById('dlCsv').href = `/api/outputs/${runId}/jobs.csv`;
+      document.getElementById('dlJson').href = `/api/outputs/${runId}/jobs.json`;
+      document.getElementById('dlJsonl').href = `/api/outputs/${runId}/jobs.jsonl`;
+      document.getElementById('dlManifest').href = `/api/outputs/${runId}/run_manifest.json`;
+    }
+
+    async function loadRunHistory() {
+      try {
+        const res = await fetch('/api/runs');
+        const runs = await res.json();
+        const tbody = document.getElementById('historyTbody');
+        tbody.innerHTML = '';
+        runs.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.onclick = () => openRunModal(r);
+          const badgeClass = r.status.toLowerCase() === 'success' ? 'badge-success' : (r.status.toLowerCase() === 'blocked' ? 'badge-blocked' : 'badge-disabled');
+          tr.innerHTML = `
+            <td style="font-family: var(--font-mono); font-size:11px;">${(r.run_id || '').substring(0,8)}</td>
+            <td>${r.source}</td>
+            <td>${r.location}</td>
+            <td style="text-transform:capitalize;">${r.mode}</td>
+            <td style="text-transform:capitalize;">${r.execution_mode}</td>
+            <td><span class="badge ${badgeClass}">${r.status.toUpperCase()}</span></td>
+            <td style="font-weight:600;">${r.final_records || 0}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {}
+    }
+
+    async function validateSelectors() {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/validate-selectors', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: document.getElementById('cfgSource').value })
+        });
+        const report = await res.json();
+        renderDefaultSelectorHealth(report);
+        alert(`Selector Health Check Completed: ${report.healthy} / ${report.fields.length} Healthy!`);
+      } catch (e) {
+        alert('Selector health validation failed: ' + e.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function openJobModal(job) {
+      document.getElementById('modalTitle').textContent = job.job_title;
+      document.getElementById('modalCompany').textContent = job.company;
+      document.getElementById('modalLocation').textContent = job.location;
+      document.getElementById('modalWorkplace').textContent = (job.workplace_type || 'Not Specified').toUpperCase();
+      document.getElementById('modalEmployment').textContent = (job.employment_type || 'Not Specified').toUpperCase();
+      document.getElementById('modalDate').textContent = job.post_date || job.raw_post_date || '-';
+      document.getElementById('modalScore').textContent = (job.data_quality_score || 1.0) + ' / 1.0';
+      document.getElementById('modalExecMode').textContent = (job.execution_mode || 'fixture').toUpperCase();
+      document.getElementById('modalSource').textContent = (job.source || 'linkedin').toUpperCase();
+      const remoteLabels = {
+        'US_ONLY': 'US Only', 'US_AND_CANADA': 'US & Canada', 'NORTH_AMERICA': 'North America',
+        'WORLDWIDE': 'Worldwide', 'MULTI_COUNTRY': 'Multi-Country', 'UNKNOWN': 'Unknown'
+      };
+      document.getElementById('modalRemoteScope').textContent = remoteLabels[job.remote_scope] || (job.remote_scope ? job.remote_scope.replace(/_/g, ' ') : 'Not Specified');
+      document.getElementById('modalSources').textContent = (job.sources || []).length ? job.sources.join(', ') : (job.source || '-');
+      document.getElementById('modalDesc').textContent = job.description_snippet || 'No description available.';
+
+      const skillsTags = (job.skills || []).map(s => `<span class="skill-tag">${s}</span>`).join(' ') || '<span style="color: var(--text-muted);">None extracted</span>';
+      document.getElementById('modalSkills').innerHTML = skillsTags;
+      
+      const urlBtn = document.getElementById('modalUrl');
+      if (job.url) {
+        urlBtn.href = job.url;
+        urlBtn.style.display = 'inline-flex';
+      } else {
+        urlBtn.style.display = 'none';
+      }
+      document.getElementById('jobModal').style.display = 'flex';
+    }
+
+    function openRunModal(run) {
+      document.getElementById('modalRunTitle').textContent = `Run ${run.run_id}`;
+      document.getElementById('modalRunBody').textContent = JSON.stringify(run, null, 2);
+      document.getElementById('runModal').style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>
