@@ -1,0 +1,1392 @@
+[
+  {
+    "job_id": "jobstreet:JS-9003",
+    "source": "jobstreet",
+    "source_job_id": "JS-9003",
+    "job_title": "Frontend Developer",
+    "company": "Grab Singapore",
+    "location": "Singapore",
+    "description_snippet": "Grab Singapore is hiring a Frontend Developer. Build modern consumer web apps using React, TypeScript, Redux, and GraphQL.",
+    "post_date": "2026-08-12",
+    "url": "https://www.jobstreet.com.sg/job/js-9003",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": 6500,
+    "salary_max": 8500,
+    "salary_currency": "SGD",
+    "salary_text": "SGD 6,500 - 8,500",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Redux",
+      "GraphQL"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:05.463127Z",
+    "canonical_url": "https://www.jobstreet.com.sg/job/js-9003",
+    "raw_post_date": "1d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.jobstreet.com.sg/job/js-9003"
+    ],
+    "source_job_ids": [
+      "JS-9003"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "jobstreet:JS-9005",
+    "source": "jobstreet",
+    "source_job_id": "JS-9005",
+    "job_title": "Data Engineer",
+    "company": "Analytics Corp SG",
+    "location": "Singapore",
+    "description_snippet": "Analytics Corp SG is seeking a Data Engineer to construct Snowflake and Spark ETL pipelines.",
+    "post_date": "2026-08-10",
+    "url": "https://www.jobstreet.com.sg/job/js-9005",
+    "category": "data",
+    "employment_type": null,
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Snowflake",
+      "Spark"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:05.464038Z",
+    "canonical_url": "https://www.jobstreet.com.sg/job/js-9005",
+    "raw_post_date": "3d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.jobstreet.com.sg/job/js-9005"
+    ],
+    "source_job_ids": [
+      "JS-9005"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "jobstreet:JS-9007",
+    "source": "jobstreet",
+    "source_job_id": "JS-9007",
+    "job_title": "Cloud Engineer",
+    "company": "SkyTech SG",
+    "location": "Singapore",
+    "description_snippet": "Detailed job description for JobStreet Singapore technology position.",
+    "post_date": "2026-08-13",
+    "url": "https://www.jobstreet.com.sg/job/js-9007",
+    "category": "infrastructure",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:05.464599Z",
+    "canonical_url": "https://www.jobstreet.com.sg/job/js-9007",
+    "raw_post_date": "Just now",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.jobstreet.com.sg/job/js-9007"
+    ],
+    "source_job_ids": [
+      "JS-9007"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4001",
+    "source": "linkedin",
+    "source_job_id": "4001",
+    "job_title": "Software Engineer",
+    "company": "Example Pte Ltd",
+    "location": "Singapore (Hybrid)",
+    "description_snippet": "Example Pte Ltd is seeking a Software Engineer in Singapore. You will design, build, and maintain high-performance web applications, backend microservices, and cloud infrastructure using Python, AWS, and Docker.",
+    "post_date": "2026-08-11",
+    "url": "https://www.linkedin.com/jobs/view/4001/?refId=abc&position=1&trackingId=xyz",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Python",
+      "AWS",
+      "Docker"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.294718Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4001",
+    "raw_post_date": "2 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4001/?refId=abc&position=1&trackingId=xyz"
+    ],
+    "source_job_ids": [
+      "4001"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4002",
+    "source": "linkedin",
+    "source_job_id": "4002",
+    "job_title": "Backend Developer",
+    "company": "Acme Systems Pte Ltd",
+    "location": "Singapore, Singapore",
+    "description_snippet": "Acme Systems Pte Ltd is hiring a Backend Developer in Singapore. Responsible for engineering scalable API services, PostgreSQL database schema designs, and Kubernetes deployments with Go and Python.",
+    "post_date": "2026-08-06",
+    "url": "https://www.linkedin.com/jobs/view/4002/?utm_source=datafeed",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "on-site",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "PostgreSQL",
+      "Kubernetes",
+      "Go",
+      "Python"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.331654Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4002",
+    "raw_post_date": "Posted 1 week ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4002/?utm_source=datafeed"
+    ],
+    "source_job_ids": [
+      "4002"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4003",
+    "source": "linkedin",
+    "source_job_id": "4003",
+    "job_title": "Frontend Developer",
+    "company": "Not Specified",
+    "location": "Singapore",
+    "description_snippet": "Hidden Co is looking for a Frontend Developer in Singapore. Develop pixel-perfect responsive user interfaces, design systems, and frontend state management using React, TypeScript, and Tailwind CSS.",
+    "post_date": "2026-08-10",
+    "url": "https://www.linkedin.com/jobs/view/4003/",
+    "category": "software_engineering",
+    "employment_type": "contract",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "CSS"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.332008Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4003",
+    "raw_post_date": "3 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4003/"
+    ],
+    "source_job_ids": [
+      "4003"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4006",
+    "source": "linkedin",
+    "source_job_id": "4006",
+    "job_title": "Full Stack Developer",
+    "company": "TechCorp SG",
+    "location": "Singapore (Remote)",
+    "description_snippet": "TechCorp SG is looking for a Full Stack Developer in Singapore. Lead end-to-end full stack web architecture, GraphQL/REST API design, and cloud deployments with Next.js, React, Node.js, and PostgreSQL.",
+    "post_date": "2026-08-13",
+    "url": "https://www.linkedin.com/jobs/view/4006/",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "remote",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "GraphQL",
+      "REST API",
+      "Next.js",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.332530Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4006",
+    "raw_post_date": "Just now",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4006/"
+    ],
+    "source_job_ids": [
+      "4006"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4007",
+    "source": "linkedin",
+    "source_job_id": "4007",
+    "job_title": "Data Engineer",
+    "company": "Analytics AI",
+    "location": "Singapore (On-site)",
+    "description_snippet": "Analytics AI is hiring a Data Engineer in Singapore. Architect scalable data pipelines, automated ETL workflows, and real-time data streaming architectures using Python, Spark, PostgreSQL, and AWS.",
+    "post_date": "2026-08-09",
+    "url": "https://www.linkedin.com/jobs/view/4007/",
+    "category": "data",
+    "employment_type": "contract",
+    "workplace_type": "remote",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Python",
+      "Spark",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.332911Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4007",
+    "raw_post_date": "4 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4007/"
+    ],
+    "source_job_ids": [
+      "4007"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "linkedin:4008",
+    "source": "linkedin",
+    "source_job_id": "4008",
+    "job_title": "Cloud Engineer",
+    "company": "SkyNet Systems",
+    "location": "Singapore",
+    "description_snippet": "SkyNet Systems is seeking a Cloud Engineer in Singapore. Manage cloud infrastructure automation, security compliance, container orchestration, and CI/CD pipelines using AWS, Terraform, and Kubernetes.",
+    "post_date": "2026-08-12",
+    "url": "https://www.linkedin.com/jobs/view/4008/",
+    "category": "infrastructure",
+    "employment_type": "full-time",
+    "workplace_type": "on-site",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "AWS",
+      "Terraform",
+      "Kubernetes"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:35.333220Z",
+    "canonical_url": "https://www.linkedin.com/jobs/view/4008",
+    "raw_post_date": "1 day ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "linkedin"
+    ],
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/4008/"
+    ],
+    "source_job_ids": [
+      "4008"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "mycareersfuture:MCF-5001",
+    "source": "mycareersfuture",
+    "source_job_id": "MCF-5001",
+    "job_title": "Software Engineer",
+    "company": "GovTech Singapore",
+    "location": "Singapore (Hybrid)",
+    "description_snippet": "GovTech Singapore is hiring a Software Engineer. You will engineer microservices, cloud infrastructure, and enterprise web applications using Python, AWS, and Docker.",
+    "post_date": "2026-08-11",
+    "url": "https://www.mycareersfuture.gov.sg/job/mcf-5001",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": 6000,
+    "salary_max": 9000,
+    "salary_currency": "SGD",
+    "salary_text": "SGD 6,000 - 9,000",
+    "skills": [
+      "AWS",
+      "Docker",
+      "Python",
+      "React"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:47.635130Z",
+    "canonical_url": "https://www.mycareersfuture.gov.sg/job/mcf-5001",
+    "raw_post_date": "Posted 2 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "mycareersfuture",
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.mycareersfuture.gov.sg/job/mcf-5001",
+      "https://www.jobstreet.com.sg/job/js-9001"
+    ],
+    "source_job_ids": [
+      "MCF-5001",
+      "JS-9001"
+    ],
+    "duplicate_source_count": 2
+  },
+  {
+    "job_id": "mycareersfuture:MCF-5002",
+    "source": "mycareersfuture",
+    "source_job_id": "MCF-5002",
+    "job_title": "Backend Developer",
+    "company": "DBS Bank SG",
+    "location": "Singapore, Singapore",
+    "description_snippet": "DBS Bank SG is hiring a Backend Developer in Singapore. Design mission-critical banking APIs, PostgreSQL database architecture, and Kubernetes microservices using Go and Python.",
+    "post_date": "2026-08-06",
+    "url": "https://www.mycareersfuture.gov.sg/job/mcf-5002",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "on-site",
+    "remote_scope": null,
+    "salary_min": 7000,
+    "salary_max": 10000,
+    "salary_currency": "SGD",
+    "salary_text": "SGD 7,000 - 10,000",
+    "skills": [
+      "Go",
+      "Kubernetes",
+      "PostgreSQL",
+      "Python"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:47.635890Z",
+    "canonical_url": "https://www.mycareersfuture.gov.sg/job/mcf-5002",
+    "raw_post_date": "Posted 1 week ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "mycareersfuture",
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.mycareersfuture.gov.sg/job/mcf-5002",
+      "https://www.jobstreet.com.sg/job/js-9002"
+    ],
+    "source_job_ids": [
+      "MCF-5002",
+      "JS-9002"
+    ],
+    "duplicate_source_count": 2
+  },
+  {
+    "job_id": "mycareersfuture:MCF-5003",
+    "source": "mycareersfuture",
+    "source_job_id": "MCF-5003",
+    "job_title": "Data Engineer",
+    "company": "Grab Singapore",
+    "location": "Singapore",
+    "description_snippet": "Grab Singapore is seeking a Data Engineer. Build real-time streaming architectures, automated ETL pipelines, and big data analytical systems using Python, Spark, PostgreSQL, and AWS.",
+    "post_date": "2026-08-10",
+    "url": "https://www.mycareersfuture.gov.sg/job/mcf-5003",
+    "category": "data",
+    "employment_type": "contract",
+    "workplace_type": "remote",
+    "remote_scope": null,
+    "salary_min": 8000,
+    "salary_max": 12000,
+    "salary_currency": "SGD",
+    "salary_text": "SGD 8,000 - 12,000",
+    "skills": [
+      "Python",
+      "Spark",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:47.636500Z",
+    "canonical_url": "https://www.mycareersfuture.gov.sg/job/mcf-5003",
+    "raw_post_date": "3 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "mycareersfuture"
+    ],
+    "source_urls": [
+      "https://www.mycareersfuture.gov.sg/job/mcf-5003"
+    ],
+    "source_job_ids": [
+      "MCF-5003"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "mycareersfuture:MCF-5004",
+    "source": "mycareersfuture",
+    "source_job_id": "MCF-5004",
+    "job_title": "DevOps Engineer",
+    "company": "Sea Group SG",
+    "location": "Singapore (Hybrid)",
+    "description_snippet": "Sea Group SG is seeking a DevOps Engineer. Lead cloud infrastructure automation, security compliance, container orchestration, and CI/CD pipelines using AWS, Terraform, and Kubernetes.",
+    "post_date": "2026-08-12",
+    "url": "https://www.mycareersfuture.gov.sg/job/mcf-5004",
+    "category": "infrastructure",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": 6500,
+    "salary_max": 9500,
+    "salary_currency": "SGD",
+    "salary_text": "SGD 6,500 - 9,500",
+    "skills": [
+      "AWS",
+      "Kubernetes",
+      "Terraform"
+    ],
+    "country": "Singapore",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:47:47.637169Z",
+    "canonical_url": "https://www.mycareersfuture.gov.sg/job/mcf-5004",
+    "raw_post_date": "Yesterday",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "mycareersfuture",
+      "jobstreet"
+    ],
+    "source_urls": [
+      "https://www.mycareersfuture.gov.sg/job/mcf-5004",
+      "https://www.jobstreet.com.sg/job/js-9004"
+    ],
+    "source_job_ids": [
+      "MCF-5004",
+      "JS-9004"
+    ],
+    "duplicate_source_count": 2
+  },
+  {
+    "job_id": "naukri:NKR-1001",
+    "source": "naukri",
+    "source_job_id": "NKR-1001",
+    "job_title": "Software Engineer",
+    "company": "ABC Technologies Pvt Ltd",
+    "location": "Bengaluru",
+    "description_snippet": "ABC Technologies Pvt Ltd is seeking a Software Engineer in Bengaluru. Build scalable microservices using Python, AWS, Docker, and Kubernetes for the platform team.",
+    "post_date": "2026-08-11",
+    "url": "https://www.naukri.com/job-listings/software-engineer-abc-india-bengaluru-NKR-1001",
+    "category": "software_engineering",
+    "employment_type": "permanent",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": 1500000,
+    "salary_max": 2000000,
+    "salary_currency": "INR",
+    "salary_text": "INR 15,00,000 - 20,00,000 PA",
+    "skills": [
+      "Python",
+      "AWS",
+      "Docker",
+      "Kubernetes"
+    ],
+    "country": null,
+    "city": "Bengaluru",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.581971Z",
+    "canonical_url": "https://www.naukri.com/job-listings/software-engineer-abc-india-bengaluru-NKR-1001",
+    "raw_post_date": "2 Days Ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/software-engineer-abc-india-bengaluru-NKR-1001"
+    ],
+    "source_job_ids": [
+      "NKR-1001"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1002",
+    "source": "naukri",
+    "source_job_id": "NKR-1002",
+    "job_title": "Backend Developer",
+    "company": "Infosys Limited",
+    "location": "Pune",
+    "description_snippet": "Infosys is hiring a Backend Developer in Pune. Work on enterprise systems using Java, Spring Boot, PostgreSQL, and Kubernetes.",
+    "post_date": "2026-08-12",
+    "url": "https://www.naukri.com/job-listings/backend-developer-infosys-pune-NKR-1002",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": 1200000,
+    "salary_max": 1800000,
+    "salary_currency": "INR",
+    "salary_text": "INR 12,00,000 - 18,00,000 PA",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "country": null,
+    "city": "Pune",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.582333Z",
+    "canonical_url": "https://www.naukri.com/job-listings/backend-developer-infosys-pune-NKR-1002",
+    "raw_post_date": "1 Day Ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/backend-developer-infosys-pune-NKR-1002"
+    ],
+    "source_job_ids": [
+      "NKR-1002"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1003",
+    "source": "naukri",
+    "source_job_id": "NKR-1003",
+    "job_title": "Frontend Developer",
+    "company": "TCS Digital",
+    "location": "Mumbai",
+    "description_snippet": "TCS Digital is hiring a Frontend Developer in Mumbai. Build modern React and TypeScript web applications for enterprise clients.",
+    "post_date": "2026-08-10",
+    "url": "https://www.naukri.com/job-listings/frontend-developer-tcs-mumbai-NKR-1003",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": 1000000,
+    "salary_max": 1600000,
+    "salary_currency": "INR",
+    "salary_text": "INR 10,00,000 - 16,00,000 PA",
+    "skills": [
+      "React",
+      "TypeScript"
+    ],
+    "country": null,
+    "city": "Mumbai",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.582571Z",
+    "canonical_url": "https://www.naukri.com/job-listings/frontend-developer-tcs-mumbai-NKR-1003",
+    "raw_post_date": "3 Days Ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/frontend-developer-tcs-mumbai-NKR-1003"
+    ],
+    "source_job_ids": [
+      "NKR-1003"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1004",
+    "source": "naukri",
+    "source_job_id": "NKR-1004",
+    "job_title": "Data Engineer",
+    "company": "Wipro Technologies",
+    "location": "Hyderabad",
+    "description_snippet": "Wipro is seeking a Data Engineer in Hyderabad. Build and scale PySpark data pipelines on AWS and Snowflake for analytics platform.",
+    "post_date": "2026-08-09",
+    "url": "https://www.naukri.com/job-listings/data-engineer-wipro-hyderabad-NKR-1004",
+    "category": "data",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "AWS",
+      "Snowflake"
+    ],
+    "country": null,
+    "city": "Hyderabad",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.582780Z",
+    "canonical_url": "https://www.naukri.com/job-listings/data-engineer-wipro-hyderabad-NKR-1004",
+    "raw_post_date": "4 Days Ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/data-engineer-wipro-hyderabad-NKR-1004"
+    ],
+    "source_job_ids": [
+      "NKR-1004"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1005",
+    "source": "naukri",
+    "source_job_id": "NKR-1005",
+    "job_title": "DevOps Engineer",
+    "company": "HCL Technologies",
+    "location": "Gurugram",
+    "description_snippet": "HCL Technologies is hiring a DevOps Engineer in Gurugram. Automate CI/CD pipelines using Jenkins, Terraform, Docker and AWS.",
+    "post_date": "2026-08-08",
+    "url": "https://www.naukri.com/job-listings/devops-engineer-hcl-gurugram-NKR-1005",
+    "category": "infrastructure",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": 1400000,
+    "salary_max": 2200000,
+    "salary_currency": "INR",
+    "salary_text": "INR 14,00,000 - 22,00,000 PA",
+    "skills": [
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "country": null,
+    "city": "Gurugram",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.583413Z",
+    "canonical_url": "https://www.naukri.com/job-listings/devops-engineer-hcl-gurugram-NKR-1005",
+    "raw_post_date": "5 Days Ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/devops-engineer-hcl-gurugram-NKR-1005"
+    ],
+    "source_job_ids": [
+      "NKR-1005"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1006",
+    "source": "naukri",
+    "source_job_id": "NKR-1006",
+    "job_title": "Software Engineer",
+    "company": "Freshworks Inc",
+    "location": "India",
+    "description_snippet": "Freshworks is hiring a Remote Software Engineer across India. Build scalable SaaS products using Python, Ruby on Rails, and React for global customers.",
+    "post_date": "2026-08-13",
+    "url": "https://www.naukri.com/job-listings/software-engineer-remote-freshworks-india-NKR-1006",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": null,
+    "salary_min": 1800000,
+    "salary_max": 2800000,
+    "salary_currency": "INR",
+    "salary_text": "INR 18,00,000 - 28,00,000 PA",
+    "skills": [
+      "Python",
+      "Ruby",
+      "React"
+    ],
+    "country": "India",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.583689Z",
+    "canonical_url": "https://www.naukri.com/job-listings/software-engineer-remote-freshworks-india-NKR-1006",
+    "raw_post_date": "Today",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/software-engineer-remote-freshworks-india-NKR-1006"
+    ],
+    "source_job_ids": [
+      "NKR-1006"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "naukri:NKR-1009",
+    "source": "naukri",
+    "source_job_id": "NKR-1009",
+    "job_title": "Software Engineer",
+    "company": "ABC Technologies Pvt Ltd",
+    "location": "Hyderabad",
+    "description_snippet": "ABC Technologies Pvt Ltd is seeking a Software Engineer in Hyderabad (distinct from Bengaluru opening). Build backend APIs using Python and Django for the India R&D team.",
+    "post_date": "2026-08-12",
+    "url": "https://www.naukri.com/job-listings/software-engineer-abc-india-hyderabad-NKR-1009",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": null,
+    "salary_min": 1500000,
+    "salary_max": 2000000,
+    "salary_currency": "INR",
+    "salary_text": "INR 15,00,000 - 20,00,000 PA",
+    "skills": [
+      "Python",
+      "Django"
+    ],
+    "country": null,
+    "city": "Hyderabad",
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:46.584404Z",
+    "canonical_url": "https://www.naukri.com/job-listings/software-engineer-abc-india-hyderabad-NKR-1009",
+    "raw_post_date": "Yesterday",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "naukri"
+    ],
+    "source_urls": [
+      "https://www.naukri.com/job-listings/software-engineer-abc-india-hyderabad-NKR-1009"
+    ],
+    "source_job_ids": [
+      "NKR-1009"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "seek:SEEK-8001",
+    "source": "seek",
+    "source_job_id": "SEEK-8001",
+    "job_title": "Software Engineer",
+    "company": "ABC Pty Ltd",
+    "location": "Sydney, NSW, Australia",
+    "description_snippet": "ABC Pty Ltd is seeking a Software Engineer in Sydney. Build scalable cloud microservices with Python, AWS, Docker, and React.",
+    "post_date": "2026-08-11",
+    "url": "https://www.seek.com.au/job/seek-8001",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": 120000,
+    "salary_max": 150000,
+    "salary_currency": "AUD",
+    "salary_text": "AUD 120,000 - 150,000",
+    "skills": [
+      "Python",
+      "AWS",
+      "Docker",
+      "React"
+    ],
+    "country": "Australia",
+    "city": "Sydney",
+    "state": "NSW",
+    "scraped_at": "2026-08-13T15:48:24.058724Z",
+    "canonical_url": "https://www.seek.com.au/job/seek-8001",
+    "raw_post_date": "2d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "seek"
+    ],
+    "source_urls": [
+      "https://www.seek.com.au/job/seek-8001"
+    ],
+    "source_job_ids": [
+      "SEEK-8001"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "seek:SEEK-8002",
+    "source": "seek",
+    "source_job_id": "SEEK-8002",
+    "job_title": "Backend Developer",
+    "company": "Atlassian Australia",
+    "location": "Sydney, NSW, Australia",
+    "description_snippet": "Atlassian Australia is hiring a Backend Developer in Sydney. Design cloud platforms using Java, Go, Kubernetes, and PostgreSQL.",
+    "post_date": "2026-08-12",
+    "url": "https://www.seek.com.au/job/seek-8002",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": 140000,
+    "salary_max": 180000,
+    "salary_currency": "AUD",
+    "salary_text": "AUD 140,000 - 180,000",
+    "skills": [
+      "Java",
+      "Go",
+      "Kubernetes",
+      "PostgreSQL"
+    ],
+    "country": "Australia",
+    "city": "Sydney",
+    "state": "NSW",
+    "scraped_at": "2026-08-13T15:48:24.059677Z",
+    "canonical_url": "https://www.seek.com.au/job/seek-8002",
+    "raw_post_date": "1d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "seek"
+    ],
+    "source_urls": [
+      "https://www.seek.com.au/job/seek-8002"
+    ],
+    "source_job_ids": [
+      "SEEK-8002"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "seek:SEEK-8003",
+    "source": "seek",
+    "source_job_id": "SEEK-8003",
+    "job_title": "Data Engineer",
+    "company": "Canva AU",
+    "location": "Melbourne, VIC, Australia",
+    "description_snippet": "Canva AU in Melbourne is seeking a Data Engineer to scale PySpark, Snowflake, and AWS data pipelines.",
+    "post_date": "2026-08-10",
+    "url": "https://www.seek.com.au/job/seek-8003",
+    "category": "data",
+    "employment_type": "full-time",
+    "workplace_type": "on-site",
+    "remote_scope": null,
+    "salary_min": 130000,
+    "salary_max": 160000,
+    "salary_currency": "AUD",
+    "salary_text": "AUD 130,000 - 160,000",
+    "skills": [
+      "Snowflake",
+      "AWS"
+    ],
+    "country": "Australia",
+    "city": "Melbourne",
+    "state": "VIC",
+    "scraped_at": "2026-08-13T15:48:24.060607Z",
+    "canonical_url": "https://www.seek.com.au/job/seek-8003",
+    "raw_post_date": "3d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "seek"
+    ],
+    "source_urls": [
+      "https://www.seek.com.au/job/seek-8003"
+    ],
+    "source_job_ids": [
+      "SEEK-8003"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "seek:SEEK-8004",
+    "source": "seek",
+    "source_job_id": "SEEK-8004",
+    "job_title": "Cloud DevOps Engineer",
+    "company": "Telstra AU",
+    "location": "Brisbane, QLD, Australia",
+    "description_snippet": "Telstra AU is seeking a Cloud DevOps Engineer in Brisbane. Build infrastructure automation with Terraform, AWS, and Docker.",
+    "post_date": "2026-08-09",
+    "url": "https://www.seek.com.au/job/seek-8004",
+    "category": "infrastructure",
+    "employment_type": "full-time",
+    "workplace_type": "hybrid",
+    "remote_scope": null,
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Terraform",
+      "AWS",
+      "Docker"
+    ],
+    "country": "Australia",
+    "city": "Brisbane",
+    "state": "QLD",
+    "scraped_at": "2026-08-13T15:48:24.061095Z",
+    "canonical_url": "https://www.seek.com.au/job/seek-8004",
+    "raw_post_date": "4d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "seek"
+    ],
+    "source_urls": [
+      "https://www.seek.com.au/job/seek-8004"
+    ],
+    "source_job_ids": [
+      "SEEK-8004"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "seek:SEEK-8005",
+    "source": "seek",
+    "source_job_id": "SEEK-8005",
+    "job_title": "Frontend Developer",
+    "company": "Xero AU",
+    "location": "Remote, Australia",
+    "description_snippet": "Xero AU is hiring a Remote Frontend Developer. Build responsive Australian SaaS web apps with React, TypeScript, and GraphQL.",
+    "post_date": "2026-08-08",
+    "url": "https://www.seek.com.au/job/seek-8005",
+    "category": "software_engineering",
+    "employment_type": "full-time",
+    "workplace_type": "remote",
+    "remote_scope": null,
+    "salary_min": 115000,
+    "salary_max": 145000,
+    "salary_currency": "AUD",
+    "salary_text": "AUD 115,000 - 145,000",
+    "skills": [
+      "React",
+      "TypeScript",
+      "GraphQL"
+    ],
+    "country": "Australia",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:48:24.061424Z",
+    "canonical_url": "https://www.seek.com.au/job/seek-8005",
+    "raw_post_date": "5d ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "seek"
+    ],
+    "source_urls": [
+      "https://www.seek.com.au/job/seek-8005"
+    ],
+    "source_job_ids": [
+      "SEEK-8005"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:backend-developer",
+    "source": "weworkremotely",
+    "source_job_id": "backend-developer",
+    "job_title": "Backend Developer",
+    "company": "Northwind Labs",
+    "location": "Remote - United States",
+    "description_snippet": "Northwind Labs is looking for a Backend Developer (remote, US). Design high-throughput APIs with Python, PostgreSQL, and AWS.",
+    "post_date": "2026-08-06",
+    "url": "https://weworkremotely.com/remote-jobs/northwind-labs/backend-developer",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Python",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.278708Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/northwind-labs/backend-developer",
+    "raw_post_date": "1 week ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/northwind-labs/backend-developer"
+    ],
+    "source_job_ids": [
+      "backend-developer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:cloud-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "cloud-engineer",
+    "job_title": "Cloud Engineer",
+    "company": "Summit Cloud",
+    "location": "Remote - United States",
+    "description_snippet": "Summit Cloud seeks a Cloud Engineer (remote, US) to automate AWS infrastructure, IAM, and observability.",
+    "post_date": "2026-08-12",
+    "url": "https://weworkremotely.com/remote-jobs/summit-cloud/cloud-engineer",
+    "category": "infrastructure",
+    "employment_type": "contract",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "AWS"
+    ],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.280204Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/summit-cloud/cloud-engineer",
+    "raw_post_date": "1 day ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/summit-cloud/cloud-engineer"
+    ],
+    "source_job_ids": [
+      "cloud-engineer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:data-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "data-engineer",
+    "job_title": "Data Engineer",
+    "company": "Atlas Data",
+    "location": "Remote - United States",
+    "description_snippet": "Atlas Data is hiring a Data Engineer (remote, US). Build data pipelines, dbt models, and analytics infrastructure on Snowflake.",
+    "post_date": "2026-08-08",
+    "url": "https://weworkremotely.com/remote-jobs/atlas-data/data-engineer",
+    "category": "data",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": 130000,
+    "salary_max": 160000,
+    "salary_currency": null,
+    "salary_text": "$130,000 - $160,000 / year",
+    "skills": [
+      "Snowflake"
+    ],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.279807Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/atlas-data/data-engineer",
+    "raw_post_date": "5 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/atlas-data/data-engineer"
+    ],
+    "source_job_ids": [
+      "data-engineer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:devops-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "devops-engineer",
+    "job_title": "DevOps Engineer",
+    "company": "Example AI",
+    "location": "Remote - United States",
+    "description_snippet": "Example AI needs a DevOps Engineer (remote, US) to run Kubernetes clusters and CI/CD pipelines with Terraform and AWS.",
+    "post_date": "2026-08-11",
+    "url": "https://weworkremotely.com/remote-jobs/example-ai/devops-engineer",
+    "category": "infrastructure",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Kubernetes",
+      "Terraform",
+      "AWS"
+    ],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.279296Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/example-ai/devops-engineer",
+    "raw_post_date": "2 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/example-ai/devops-engineer"
+    ],
+    "source_job_ids": [
+      "devops-engineer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:platform-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "platform-engineer",
+    "job_title": "Platform Engineer",
+    "company": "Ridge Systems",
+    "location": "Remote",
+    "description_snippet": "Remote job posting. Responsibilities and requirements are described in the full job description on the company careers page.",
+    "post_date": null,
+    "url": "https://weworkremotely.com/remote-jobs/ridge-systems/platform-engineer",
+    "category": "infrastructure",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "UNKNOWN",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [],
+    "country": null,
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.282324Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/ridge-systems/platform-engineer",
+    "raw_post_date": null,
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/ridge-systems/platform-engineer"
+    ],
+    "source_job_ids": [
+      "platform-engineer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:senior-frontend-developer",
+    "source": "weworkremotely",
+    "source_job_id": "senior-frontend-developer",
+    "job_title": "Senior Frontend Developer",
+    "company": "BrightHire",
+    "location": "Remote - United States",
+    "description_snippet": "BrightHire is hiring a Senior Frontend Developer (remote, US). Build our design system and customer web app using React, TypeScript, and CSS.",
+    "post_date": "2026-08-10",
+    "url": "https://weworkremotely.com/remote-jobs/bright-hire/senior-frontend-developer",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": 150000,
+    "salary_max": 180000,
+    "salary_currency": null,
+    "salary_text": "$150,000 - $180,000 / year",
+    "skills": [
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.277980Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/bright-hire/senior-frontend-developer",
+    "raw_post_date": "3 days ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/bright-hire/senior-frontend-developer"
+    ],
+    "source_job_ids": [
+      "senior-frontend-developer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:senior-software-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "senior-software-engineer",
+    "job_title": "Senior Software Engineer",
+    "company": "Polaris Health",
+    "location": "Anywhere in the World",
+    "description_snippet": "Polaris Health hires a Senior Software Engineer anywhere in the world. Full-stack development with Node.js, React, and Postgres.",
+    "post_date": "2026-07-30",
+    "url": "https://weworkremotely.com/remote-jobs/polaris-health/senior-software-engineer",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": null,
+    "remote_scope": "WORLDWIDE",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [
+      "Node.js",
+      "JavaScript",
+      "React",
+      "PostgreSQL"
+    ],
+    "country": null,
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.280594Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/polaris-health/senior-software-engineer",
+    "raw_post_date": "2 weeks ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/polaris-health/senior-software-engineer"
+    ],
+    "source_job_ids": [
+      "senior-software-engineer"
+    ],
+    "duplicate_source_count": 1
+  },
+  {
+    "job_id": "weworkremotely:staff-software-engineer",
+    "source": "weworkremotely",
+    "source_job_id": "staff-software-engineer",
+    "job_title": "Staff Software Engineer",
+    "company": "Example AI",
+    "location": "Remote - United States",
+    "description_snippet": "Example AI is looking for a Staff Software Engineer (remote, US) to lead architecture across our platform teams.",
+    "post_date": "2026-08-06",
+    "url": "https://weworkremotely.com/remote-jobs/example-ai/staff-software-engineer",
+    "category": "software_engineering",
+    "employment_type": "full time",
+    "workplace_type": "remote",
+    "remote_scope": "US_ONLY",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_currency": null,
+    "salary_text": null,
+    "skills": [],
+    "country": "United States",
+    "city": null,
+    "state": null,
+    "scraped_at": "2026-08-13T15:49:15.281969Z",
+    "canonical_url": "https://weworkremotely.com/remote-jobs/example-ai/staff-software-engineer",
+    "raw_post_date": "1 week ago",
+    "data_quality_score": 1.0,
+    "execution_mode": "fixture",
+    "sources": [
+      "weworkremotely"
+    ],
+    "source_urls": [
+      "https://weworkremotely.com/remote-jobs/example-ai/staff-software-engineer"
+    ],
+    "source_job_ids": [
+      "staff-software-engineer"
+    ],
+    "duplicate_source_count": 1
+  }
+]

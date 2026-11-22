@@ -1,0 +1,119 @@
+{
+  "run_id": "2eead67bd1f4",
+  "title": "Contest showcase dataset: enriched six-source fixture run (detail mode)",
+  "dataset": "contest_showcase",
+  "mode": "detail",
+  "source": "all",
+  "execution_mode": "fixture",
+  "status": "success",
+  "location": "Singapore + Australia + India + US Remote",
+  "total_discovered": 47,
+  "records_entering_dedupe": 36,
+  "cross_source_duplicates": 3,
+  "final_unique_jobs": 33,
+  "per_source": [
+    {
+      "source": "linkedin",
+      "name": "LinkedIn",
+      "discovered": 8,
+      "filtered": 1,
+      "invalid": 1,
+      "duplicates": 0,
+      "final_records": 6,
+      "status": "success",
+      "execution_mode": "fixture"
+    },
+    {
+      "source": "mycareersfuture",
+      "name": "MyCareersFuture",
+      "discovered": 6,
+      "filtered": 2,
+      "invalid": 0,
+      "duplicates": 0,
+      "final_records": 4,
+      "status": "success",
+      "execution_mode": "fixture"
+    },
+    {
+      "source": "jobstreet",
+      "name": "JobStreet",
+      "discovered": 7,
+      "filtered": 1,
+      "invalid": 0,
+      "duplicates": 0,
+      "final_records": 6,
+      "status": "success",
+      "execution_mode": "fixture"
+    },
+    {
+      "source": "seek",
+      "name": "SEEK",
+      "discovered": 7,
+      "filtered": 2,
+      "invalid": 0,
+      "duplicates": 0,
+      "final_records": 5,
+      "status": "success",
+      "execution_mode": "fixture"
+    },
+    {
+      "source": "naukri",
+      "name": "Naukri",
+      "discovered": 9,
+      "filtered": 2,
+      "invalid": 0,
+      "duplicates": 0,
+      "final_records": 7,
+      "status": "success",
+      "execution_mode": "fixture"
+    },
+    {
+      "source": "weworkremotely",
+      "name": "We Work Remotely",
+      "discovered": 10,
+      "filtered": 2,
+      "invalid": 0,
+      "duplicates": 0,
+      "final_records": 8,
+      "status": "success",
+      "execution_mode": "fixture"
+    }
+  ],
+  "quality_summary": {
+    "total_records": 33,
+    "required_completeness_pct": 100.0,
+    "valid_urls_pct": 100.0,
+    "valid_dates_pct": 97.0,
+    "descriptions_pct": 100.0,
+    "skills_coverage_pct": 90.9,
+    "unique_urls_pct": 100.0,
+    "duplicate_rate_pct": 0.0,
+    "it_relevance_pct": 100.0,
+    "avg_quality_score": 1.0
+  },
+  "breadth_benchmark": {
+    "dataset": "breadth_benchmark",
+    "mode": "card",
+    "note": "Unchanged card-mode fixture benchmark for source breadth and dedupe demonstration.",
+    "total_discovered": 47,
+    "filtered": 10,
+    "invalid": 1,
+    "cross_source_duplicates": 3,
+    "final_unique_jobs": 33,
+    "quality_summary": {
+      "total_records": 33,
+      "required_completeness_pct": 100.0,
+      "valid_urls_pct": 100.0,
+      "valid_dates_pct": 97.0,
+      "descriptions_pct": 9.1,
+      "skills_coverage_pct": 9.1,
+      "unique_urls_pct": 100.0,
+      "duplicate_rate_pct": 0.0,
+      "it_relevance_pct": 100.0,
+      "avg_quality_score": 1.0,
+      "validation_issues_total": 0,
+      "records_without_required_issues": 33
+    }
+  },
+  "note": "Fixture-verified pipeline output (detail-mode enrichment where supported). Not live data. Live access is not guaranteed and is reported per source in source_capability_matrix.json."
+}

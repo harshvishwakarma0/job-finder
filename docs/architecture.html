@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Intelligence - Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0f19;
+    color: #f8fafc;
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .diagram { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .node {
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #131b2e;
+    padding: 10px 22px;
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 220px;
+    color: #e2e8f0;
+  }
+  .node.small { min-width: 0; font-size: 11px; padding: 6px 12px; font-weight: 500; color: #94a3b8; }
+  .node.accent { border-color: #38bdf8; color: #38bdf8; }
+  .node.ink { color: #f8fafc; }
+  .node.muted { color: #94a3b8; border-style: dashed; }
+  .arrow { color: #64748b; font-family: Consolas, monospace; font-size: 12px; line-height: 1; }
+  .sources { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .row { display: flex; gap: 10px; justify-content: center; }
+  .title {
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .note { font-family: Consolas, monospace; font-size: 10px; color: #64748b; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="diagram">
+    <div class="title">Job Intelligence - Architecture</div>
+    <div class="row">
+      <div class="node">DASHBOARD</div>
+      <div class="node">CLI</div>
+    </div>
+    <div class="arrow">|</div>
+    <div class="node accent">RUN CONTROLLER</div>
+    <div class="arrow">|</div>
+    <div class="sources">
+      <div class="node small">LinkedIn</div>
+      <div class="node small">MyCareersFuture</div>
+      <div class="node small">JobStreet</div>
+      <div class="node small">SEEK</div>
+      <div class="node small">Naukri</div>
+      <div class="node small">We Work Remotely</div>
+    </div>
+    <div class="arrow">|</div>
+    <div class="node">CANONICAL JOB MODEL</div>
+    <div class="arrow">|</div>
+    <div class="node">NORMALIZATION</div>
+    <div class="arrow">|</div>
+    <div class="node">CONFIGURABLE FILTERS</div>
+    <div class="arrow">|</div>
+    <div class="node">CROSS-SOURCE DEDUPLICATION</div>
+    <div class="arrow">|</div>
+    <div class="node">DATA QUALITY VALIDATION</div>
+    <div class="arrow">|</div>
+    <div class="row">
+      <div class="node muted">CSV</div>
+      <div class="node muted">JSON</div>
+      <div class="node muted">JSONL</div>
+    </div>
+    <div class="arrow">|</div>
+    <div class="node accent">GenAI / RAG</div>
+    <div class="note">one shared pipeline - six source adapters - provenance retained end to end</div>
+  </div>
+</body>
+</html>
