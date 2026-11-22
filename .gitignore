@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+storage/
+playwright/.cache/
+output/
+.vscode/
+*.log
+.pytest_cache/
+*.egg-info/
+dist/
+build/
