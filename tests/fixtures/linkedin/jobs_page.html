@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head><title>Jobs search</title></head>
+<body>
+  <ul class="jobs-search__results-list">
+    <!-- 1. normal card: full required fields, job id from data attribute -->
+    <li data-job-id="4001" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4001/?refId=abc&amp;position=1&amp;trackingId=xyz">Software Engineer at Example Pte Ltd</a>
+      <h3 class="base-search-card__title">Software Engineer</h3>
+      <h4 class="base-search-card__subtitle">Example Pte Ltd</h4>
+      <div class="job-search-card__location">Singapore (Hybrid)</div>
+      <time datetime="2 days ago">2 days ago</time>
+    </li>
+
+    <!-- 2. alternate markup: fallback selectors must win here -->
+    <article data-job-id="4002" class="job-card-container">
+      <a class="job-card-container__link" href="https://www.linkedin.com/jobs/view/4002/?utm_source=datafeed">
+        <span class="job-card-list__title">Backend Developer</span>
+      </a>
+      <a class="job-card-list__company" href="/company/acme/">Acme Systems Pte Ltd</a>
+      <span class="job-card-list__location">Singapore, Singapore</span>
+      <time>Posted 1 week ago</time>
+    </article>
+
+    <!-- 3. missing optional field: no company -->
+    <li data-job-id="4003" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4003/">Frontend Developer at Hidden Co</a>
+      <h3 class="base-search-card__title">Frontend Developer</h3>
+      <div class="job-search-card__location">Singapore</div>
+      <time>3 days ago</time>
+    </li>
+
+    <!-- 4. malformed URL: empty href (required field is still extracted) -->
+    <li data-job-id="4004" class="base-search-card">
+      <a class="base-card__full-link" href="">DevOps Engineer</a>
+      <h3 class="base-search-card__title">DevOps Engineer</h3>
+      <h4 class="base-search-card__subtitle">CloudWorks</h4>
+      <div class="job-search-card__location">Singapore</div>
+      <time>Yesterday</time>
+    </li>
+
+    <!-- 5. duplicate job card: same opening as 4001, appears again on the page -->
+    <li data-job-id="4001" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4001/?refId=def">Software Engineer at Example Pte Ltd</a>
+      <h3 class="base-search-card__title">Software Engineer</h3>
+      <h4 class="base-search-card__subtitle">Example Pte Ltd</h4>
+      <div class="job-search-card__location">Singapore</div>
+      <time>2 days ago</time>
+    </li>
+
+    <!-- 6. empty card: no title, no link -> skipped as empty -->
+    <li data-job-id="4005" class="base-search-card">
+      <div class="job-search-card__location">Singapore</div>
+      <time>Today</time>
+    </li>
+
+    <!-- 7. Full Stack Developer: Remote -->
+    <li data-job-id="4006" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4006/">Full Stack Developer</a>
+      <h3 class="base-search-card__title">Full Stack Developer</h3>
+      <h4 class="base-search-card__subtitle">TechCorp SG</h4>
+      <div class="job-search-card__location">Singapore (Remote)</div>
+      <time>Just now</time>
+    </li>
+
+    <!-- 8. Data Engineer: Onsite -->
+    <li data-job-id="4007" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4007/">Data Engineer</a>
+      <h3 class="base-search-card__title">Data Engineer</h3>
+      <h4 class="base-search-card__subtitle">Analytics AI</h4>
+      <div class="job-search-card__location">Singapore (On-site)</div>
+      <time>4 days ago</time>
+    </li>
+
+    <!-- 9. Cloud Engineer -->
+    <li data-job-id="4008" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4008/">Cloud Engineer</a>
+      <h3 class="base-search-card__title">Cloud Engineer</h3>
+      <h4 class="base-search-card__subtitle">SkyNet Systems</h4>
+      <div class="job-search-card__location">Singapore</div>
+      <time>1 day ago</time>
+    </li>
+
+    <!-- 10. Non-IT role: Sales Executive (will be filtered out by category rules) -->
+    <li data-job-id="4009" class="base-search-card">
+      <a class="base-card__full-link" href="https://www.linkedin.com/jobs/view/4009/">Sales Executive</a>
+      <h3 class="base-search-card__title">Sales Executive</h3>
+      <h4 class="base-search-card__subtitle">TechSales Pte Ltd</h4>
+      <div class="job-search-card__location">Singapore</div>
+      <time>Today</time>
+    </li>
+  </ul>
+  <div class="job-details-jobs-unified-description-container">
+    <div class="show-more-less-html">This is the full job description for the detail page fixture.</div>
+  </div>
+  <span data-testid="job-details-employment-type">Full-time</span>
+  <span data-testid="job-details-workplace-type">Hybrid</span>
+  <div class="jobs-search__results-pagination">
+    <button aria-label="Page 2">2</button>
+  </div>
+</body>
+</html>

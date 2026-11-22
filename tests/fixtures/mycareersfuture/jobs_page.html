@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head><title>MyCareersFuture Jobs search</title></head>
+<body>
+  <div class="jobs-search__results">
+    <!-- 1. Normal card: full required & optional fields -->
+    <div data-testid="job-card" data-job-id="MCF-5001" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5001">Software Engineer</a>
+      <span data-testid="job-card__title" class="job-title">Software Engineer</span>
+      <p data-testid="company-name" class="company-name">GovTech Singapore</p>
+      <span data-testid="location" class="job-location">Singapore (Hybrid)</span>
+      <span data-testid="posted-date" class="posted-date">Posted 2 days ago</span>
+      <span data-testid="employment-type" class="employment-type">Full-time</span>
+      <span data-testid="workplace-type" class="workplace-type">Hybrid</span>
+      <span data-testid="salary" class="salary-range">SGD 6,000 - 9,000</span>
+      <div data-testid="job-description" class="job-description">GovTech Singapore is hiring a Software Engineer.</div>
+    </div>
+
+    <!-- 2. Alternate markup fallback card -->
+    <div data-testid="job-card" data-job-id="MCF-5002" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5002">Backend Developer</a>
+      <span data-testid="job-card__title" class="job-title">Backend Developer</span>
+      <p data-testid="company-name" class="company-name">DBS Bank SG</p>
+      <span data-testid="location" class="job-location">Singapore, Singapore</span>
+      <span data-testid="posted-date" class="posted-date">Posted 1 week ago</span>
+      <span data-testid="employment-type" class="employment-type">Full-time</span>
+      <span data-testid="workplace-type" class="workplace-type">On-site</span>
+      <span data-testid="salary" class="salary-range">SGD 7,000 - 10,000</span>
+    </div>
+
+    <!-- 3. Data Engineer -->
+    <div data-testid="job-card" data-job-id="MCF-5003" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5003">Data Engineer</a>
+      <span data-testid="job-card__title" class="job-title">Data Engineer</span>
+      <p data-testid="company-name" class="company-name">Grab Singapore</p>
+      <span data-testid="location" class="job-location">Singapore</span>
+      <span data-testid="posted-date" class="posted-date">3 days ago</span>
+      <span data-testid="employment-type" class="employment-type">Contract</span>
+      <span data-testid="workplace-type" class="workplace-type">Remote</span>
+      <span data-testid="salary" class="salary-range">SGD 8,000 - 12,000</span>
+    </div>
+
+    <!-- 4. DevOps Engineer -->
+    <div data-testid="job-card" data-job-id="MCF-5004" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5004">DevOps Engineer</a>
+      <span data-testid="job-card__title" class="job-title">DevOps Engineer</span>
+      <p data-testid="company-name" class="company-name">Sea Group SG</p>
+      <span data-testid="location" class="job-location">Singapore (Hybrid)</span>
+      <span data-testid="posted-date" class="posted-date">Yesterday</span>
+      <span data-testid="employment-type" class="employment-type">Full-time</span>
+      <span data-testid="workplace-type" class="workplace-type">Hybrid</span>
+      <span data-testid="salary" class="salary-range">SGD 6,500 - 9,500</span>
+    </div>
+
+    <!-- 5. Non-IT Role: Sales Manager (will be filtered out by category rules) -->
+    <div data-testid="job-card" data-job-id="MCF-5005" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5005">Sales Manager</a>
+      <span data-testid="job-card__title" class="job-title">Sales Manager</span>
+      <p data-testid="company-name" class="company-name">Retail SG</p>
+      <span data-testid="location" class="job-location">Singapore</span>
+      <span data-testid="posted-date" class="posted-date">Today</span>
+    </div>
+
+    <!-- 6. Duplicate card: same opening as MCF-5001 -->
+    <div data-testid="job-card" data-job-id="MCF-5001" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5001">Software Engineer</a>
+      <span data-testid="job-card__title" class="job-title">Software Engineer</span>
+      <p data-testid="company-name" class="company-name">GovTech Singapore</p>
+      <span data-testid="location" class="job-location">Singapore</span>
+      <span data-testid="posted-date" class="posted-date">2 days ago</span>
+    </div>
+
+    <!-- 7. Missing optional field: no salary text -->
+    <div data-testid="job-card" data-job-id="MCF-5006" class="job-card">
+      <a data-testid="job-card__link" class="job-card-link" href="https://www.mycareersfuture.gov.sg/job/mcf-5006">Cloud Architect</a>
+      <span data-testid="job-card__title" class="job-title">Cloud Architect</span>
+      <p data-testid="company-name" class="company-name">SkyTech SG</p>
+      <span data-testid="location" class="job-location">Singapore</span>
+      <span data-testid="posted-date" class="posted-date">Just now</span>
+    </div>
+
+    <!-- 8. Empty card: skipped -->
+    <div data-testid="job-card" class="job-card">
+      <span data-testid="location" class="job-location">Singapore</span>
+    </div>
+  </div>
+</body>
+</html>
